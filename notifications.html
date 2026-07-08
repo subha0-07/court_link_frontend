@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CourtLink - Assignments & Notifications</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Load auth utility in head to protect page access -->
+    <script src="js/auth.js"></script>
+</head>
+<body>
+
+    <!-- Toast Notification Alerts Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="app-shell" class="app-shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary-color)"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span>CourtLink</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="cases.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Legal Cases</span>
+                </a>
+                <a href="clients.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Clients</span>
+                </a>
+                <a href="hearings.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Hearings</span>
+                </a>
+                <a href="documents.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span>Documents</span>
+                </a>
+                <a href="notifications.html" class="nav-link active">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Assignments</span>
+                </a>
+                <a href="users.html" class="nav-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 0 0-7 7c0 4.3 7 13 7 13s7-8.7 7-7a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                    <span>User Profiles</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn btn-secondary btn-icon" onclick="handleLogout()" style="width: 100%;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Body Panel -->
+        <main class="main-content">
+            <header class="header-bar">
+                <div>
+                    <h1 style="font-size: 24px; font-weight: 700;">Assignments & Notifications</h1>
+                    <p style="color: var(--text-secondary); font-size: 14px;">Manage case assignments and related documents</p>
+                </div>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div id="profile-email" class="user-name">user@courtlink.com</div>
+                        <div class="user-role">Advocate Associate</div>
+                    </div>
+                    <div id="profile-avatar" class="user-avatar">U</div>
+                </div>
+            </header>
+
+            <section id="notifications-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Assignments Directory</h2>
+                        <p style="color:var(--text-secondary); font-size:12px;">View and add case assignments and notifications</p>
+                    </div>
+                    <button class="btn btn-primary btn-icon" onclick="openNotificationForm()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Assignment
+                    </button>
+                </div>
+                <div class="card-panel">
+                    <div class="form-group" style="max-width: 400px; margin-bottom: 20px;">
+                        <input type="text" id="notifications-search" class="form-control" placeholder="Search by case name, file name or type...">
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Case Name</th>
+                                    <th>Case ID</th>
+                                    <th>File Name</th>
+                                    <th>File Type</th>
+                                    <th>Document Link</th>
+                                    <th>Upload Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="notifications-table-body">
+                                <!-- Loaded dynamically via notifications.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    
+    <!-- Notification CRUD Modal -->
+    <div id="notification-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="notification-modal-title">Add/Edit Assignment Notification</h3>
+                <button class="modal-close" onclick="closeNotificationModal()">&times;</button>
+            </div>
+            <form id="notification-form">
+                <div class="modal-body">
+                    <input type="hidden" id="notification-id">
+                    
+                    <div class="form-group">
+                        <label for="notification-casename">Case Name *</label>
+                        <input type="text" id="notification-casename" class="form-control" placeholder="e.g. Miller vs State" required minlength="3" maxlength="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="notification-caseid">Legal Case ID *</label>
+                        <input type="number" id="notification-caseid" class="form-control" placeholder="e.g. 1" required min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notification-filename">File Name *</label>
+                        <input type="text" id="notification-filename" class="form-control" placeholder="e.g. evidence_01.pdf" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notification-filetype">File Type *</label>
+                        <select id="notification-filetype" class="form-control" required>
+                            <option value="PDF">PDF</option>
+                            <option value="DOCX">Word Document (DOCX)</option>
+                            <option value="JPG">Image (JPG)</option>
+                            <option value="PNG">Image (PNG)</option>
+                            <option value="XLSX">Spreadsheet (XLSX)</option>
+                            <option value="OTHER">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notification-url">Storage URL (Document Link) *</label>
+                        <input type="url" id="notification-url" class="form-control" placeholder="https://..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notification-date">Upload Date *</label>
+                        <input type="date" id="notification-date" class="form-control" required>
+                    </div>
+                    
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeNotificationModal()">Cancel</button>
+                    <button type="submit" id="notification-save-btn" class="btn btn-primary">Save Assignment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/notifications.js"></script>
+</body>
+</html>
